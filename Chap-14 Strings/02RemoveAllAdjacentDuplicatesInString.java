@@ -1,0 +1,21 @@
+public class 02RemoveAllAdjacentDuplicatesInString {
+    
+}
+
+
+class Solution {
+    public String removeDuplicates(String s) {
+              StringBuilder ans = new StringBuilder();
+        int index = 0;
+
+        while (index < s.length()) {
+            if (ans.length() > 0 && ans.charAt(ans.length() - 1) == s.charAt(index)) {
+                ans.deleteCharAt(ans.length() - 1);
+            } else {
+                ans.append(s.charAt(index));
+            }
+            index++;
+        }
+        return ans.toString();
+    }
+}
